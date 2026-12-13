@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Create an account</title>
+</head>
+<body>
+<h2>User registration</h2>
+<p>Fields marked * are required.</p>
+<form id="signup">
+  <fieldset>
+    <legend>Account details</legend>
+    <p><label for="user">Name *</label>
+      <input type="text" id="user" name="user"
+             required aria-required="true"></p>
+    <p><label for="mail">Email *</label>
+      <input type="email" id="mail" name="email"
+             required aria-required="true"></p>
+    <p><label for="pw">Password * (at least 6 characters)</label>
+      <input type="password" name="password" id="pw"
+             minlength="6" required aria-required="true"></p>
+    <p><label for="again">Confirm password *</label>
+      <input type="password" id="again" name="confirm"
+             minlength="6" required aria-required="true"></p>
+  </fieldset>
+  <fieldset>
+    <legend>Profile</legend>
+    <p><label for="dob">Date of birth *</label>
+      <input type="date" name="dob" id="dob"
+             required aria-required="true"></p>
+    <fieldset>
+      <legend>Gender</legend>
+      <input id="m" type="radio" name="gender" value="male">
+      <label for="m">Male</label>
+      <input id="f" type="radio" name="gender" value="female">
+      <label for="f">Female</label>
+      <input id="o" type="radio" name="gender" value="other">
+      <label for="o">Other</label>
+    </fieldset>
+    <fieldset>
+      <legend>Skills</legend>
+      <input id="h" type="checkbox" name="skills" value="html">
+      <label for="h">HTML</label>
+      <input id="c" type="checkbox" name="skills" value="css">
+      <label for="c">CSS</label>
+    </fieldset>
+    <p><label for="country">Country *</label>
+      <select id="country" name="country" required
+              aria-required="true">
+        <option value="">Choose a country</option>
+        <option>India</option>
+        <option>Nepal</option>
+        <option>Sri Lanka</option>
+      </select></p>
+    <p><label for="photo">Profile photo</label>
+      <input type="file" id="photo" name="photo" accept="image/*"></p>
+  </fieldset>
+  <p><button type="submit">Submit</button>
+     <button type="reset">Reset</button></p>
+  <output id="result"></output>
+</form>
+<script>
+  const form = document.querySelector("#signup");
+  const pass = document.querySelector("#pw");
+  const repeat = document.querySelector("#again");
+  const result = document.querySelector("#result");
+
+  form.oninput = function () {
+    result.value = "";
+    repeat.setCustomValidity(pass.value === repeat.value
+      ? "" : "Passwords do not match.");
+  };
+  form.onsubmit = function (event) {
+    event.preventDefault();
+    result.value = "All fields checked.";
+  };
+  form.onreset = function () {
+    repeat.setCustomValidity("");
+    result.value = "";
+  };
+</script>
+</body>
+</html>

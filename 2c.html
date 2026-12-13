@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Club registration</title>
+</head>
+<body>
+<h2>Photo club registration</h2>
+<form onsubmit="event.preventDefault(); alert('Form complete')">
+  <table cellpadding="4">
+    <tr><td>Name</td>
+      <td><input type="text" name="student" required></td></tr>
+    <tr><td>Password</td>
+      <td><input type="password" name="pass" required></td></tr>
+    <tr><td>Year of study</td>
+      <td><input type="number" name="year" min="1" max="4"></td></tr>
+    <tr><td>Date of birth</td>
+      <td><input type="date" name="dob"></td></tr>
+    <tr><td>Interests</td><td>
+      <label><input type="checkbox" name="nature">Nature</label>
+      <label><input type="checkbox" name="sport">Sports</label>
+    </td></tr>
+    <tr><td>Session</td><td>
+      <label><input type="radio" name="day" value="sat">Sat</label>
+      <label><input type="radio" name="day" value="sun">Sun</label>
+    </td></tr>
+    <tr><td>Device</td><td>
+      <select name="device" size="2">
+        <option>Phone</option>
+        <option>Camera</option>
+      </select>
+    </td></tr>
+    <tr><td>Comments</td>
+      <td><textarea name="notes" rows="2"></textarea></td></tr>
+    <tr><td colspan="2">
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </td></tr>
+  </table>
+</form>
+</body>
+</html>
